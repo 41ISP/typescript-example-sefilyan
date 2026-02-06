@@ -1,9 +1,10 @@
 import type { IExpense } from "../App"
 
+interface IExpenseCardProps extends IExpense {
+    handleDelete: (id: number) => void
+}
 
-interface IExpenseCardProps extends IExpense {}
-
-export const ExpenseCard = ({name, id, category, amount}: IExpenseCardProps) => {
+export const ExpenseCard = ({name, id, category, amount, handleDelete}: IExpenseCardProps) => {
     return (
         <div className="expense">
             <div>
@@ -11,6 +12,7 @@ export const ExpenseCard = ({name, id, category, amount}: IExpenseCardProps) => 
                 <div className="category">{category}</div>
             </div>
             <div className="amount">${amount}</div>
+            <div onClick={() => handleDelete(id)}>x</div>
         </div>
     )
 }

@@ -1,35 +1,55 @@
-import type { Dispatch, SetStateAction } from "react"
+import { useEffect, type ChangeEvent, type Dispatch, type FormEvent, type SetStateAction } from "react"
 import type { IExpense } from "../App"
 
 export type TCategory = "food" | "transport" | "fun" | ""
 
-export interface IFormDate extends  Omit<IExpense, "id">{
-    
+export interface IFormData extends Omit<IExpense, "id"> {}
+
+interface IFormProps {
+    formData: IFormData,
+    setFormData: Dispatch<SetStateAction<IFormData>>,
+    handleSubmit: (e: FormEvent<HTMLFormElement>) => void
 }
 
-     interface IFormProps{
-        formDate: IFormDate
-        setFormDate: Dispatch<SetStateAction<IFormDate>> 
-     }
-        
-    
-
-
+const categoriesButtons = [
+    [
+        "", "Select category"
+    ],
+    [
+        "food", "Food"
+    ],
+    [
+        "transport", "Transport"
+    ],
+    [
+        "fun", "Fun"
+    ]
+]
+export const initialFormData = {
+    name: "",
+    amount: 0,
+    category: ""
+} as IFormData
 
 export const Form = (
-    {formDate, setFormDate}: IFormProps
+    {formData, setFormData, handleSubmit}: IFormProps
 ) => {
+    const handleFormChange = (
+    e: ChangeEvent<HTMLInputElement | HTMLSelectElement>
+  ) => {
+    const { name, value } = e.target
+    setFormData((old) => ({ ...old, [name]: value }))
+  }
+  useEffect(() => {console.log(formData)}, [formData])
     return (
-        <div className="form">
-            <input value={formDate.name}type="text" placeholder="Expense title" name="name"/>
-            <input value={formDate.amount}type="number" placeholder="Amount" name="amount"/>
-            <select value={formDate.category}name="category">
-                <option value="">Select category</option>
-                <option>Food</option>
-                <option>Transport</option>
-                <option>Fun</option>
+        <form onSubmit={handleSubmit} className="form">
+            <input onChange={handleFormChange} value={formData.name} type="text" placeholder="Expense title" name="name" />
+            <input onChange={handleFormChange} value={formData.amount} type="number" placeholder="Amount" name="amount" />
+            <select onChange={handleFormChange} value={formData.category} name="category" >
+                {categoriesButtons.map((el)=> <option value={el[0]}>{el[1]}</option>)}
+
             </select>
             <button>Add Expense</button>
-        </div>
+        </form>
     )
 }
